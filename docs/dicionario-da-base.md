@@ -5,6 +5,44 @@ Exigência 8 do critério de pronto da base (ADR 0027 do autor): para cada tabel
 frequência, atraso de divulgação, fonte e licença. Exigências 11 e 13 (ADR 0055): se pode
 ser revendida (não é parecer jurídico) e a linhagem até o arquivo original.
 
+## `cgu_compras_federais`
+
+Empresas contratadas pelo governo federal e empresas participantes ou vencedoras de itens de licitação. Cada papel tem uma linha por registro e versão observada. O vencedor pode também constar como participante. A ausência em outro arquivo não indica cancelamento.
+
+- **Fonte:** CGU, Portal da Transparência, arquivos de compras e licitações (`base/cgu_compras.py`)
+- **Licença:** Portal da Transparência da CGU (Decreto 8.777/2016, CC BY; citar a CGU). Só CNPJ
+- **Revenda:** vendável com atribuição à fonte
+- **Frequência:** Mensal, conforme os arquivos disponíveis para cada coleta
+- **Atraso de divulgação:** Publicação do contrato no DOU ou do resultado da licitação. Na ausência da data, vale a coleta. Alterações e inclusões em arquivo já observado valem a partir da coleta.
+- **Módulo:** governo_e_sancoes · **Contém dado de pessoa:** sim em casa (linhas com `trata_como_pessoa`); o recorte da API e a porta as tiram
+- **Linhas de pessoa:** a porta esconde as marcadas em `trata_como_pessoa` (ADR 0075)
+- **Chaves:** `papel`, `codigo_ug`, `modalidade`, `numero`, `item`, `cnpj`, `visto_em`
+- **Três datas:** aconteceu_em = `aconteceu_em`; publico_em = `disponivel_em`; coletado_em = `origem_coletada_em`
+- **Histórico desde:**  (`publico_em` por dia)
+- **Versão do contrato:** 1.0.0
+- **Onde fica:** Parquet em `<acervo>/base/cgu_compras_federais/compras.parquet` (`scripts/carga_fundos_e_reguladores.py`)
+- **Linhagem:** Cada linha guarda o SHA-256 do original no acervo (`origem_sha256`, que leva ao registro de coletas) e quando ele foi coletado (`origem_coletada_em`); `montado_em` diz quando a tabela foi montada. `versao_do_codigo` diz o commit que montou a linha (o comando recusa rodar sem saber o commit ou com mudanças não salvas).
+
+| Coluna | O que é | Unidade |
+|---|---|---|
+| `papel` | Contratado, participante do item ou vencedor do item | texto |
+| `codigo_ug` | Código da unidade gestora no SIASG | texto |
+| `modalidade` | Código da modalidade da licitação, vazio para contratos | texto |
+| `numero` | Número do contrato ou da licitação, conforme o papel | texto |
+| `item` | Código do item da licitação, vazio em contratos ou quando ausente | texto |
+| `cnpj` | CNPJ da empresa, com 14 dígitos e verificadores válidos | texto |
+| `cnpj_basico` | Raiz do CNPJ da empresa, com oito dígitos | texto |
+| `aconteceu_em` | Assinatura do contrato ou início da vigência. Para licitações, abertura ou resultado | data (dia) |
+| `publicado_em` | Publicação do contrato no DOU ou do resultado no cabeçalho da licitação | data (dia) |
+| `valor` | Valor inicial do contrato ou valor do item vencido, vazio para participantes | reais (R$) |
+| `disponivel_em` | Primeiro dia em que esta versão pode entrar na consulta histórica | data (dia) |
+| `visto_em` | Momento da coleta que observou esta versão | data e hora (UTC) |
+| `trata_como_pessoa` | A porta retira MEI, empresário individual e raízes desconhecidas ou de pessoa na Receita | verdadeiro ou falso |
+| `origem_sha256` | SHA-256 do arquivo original no acervo | texto |
+| `origem_coletada_em` | Quando o arquivista baixou esse original | data e hora (UTC) |
+| `montado_em` | Quando a tabela foi montada | data e hora (UTC) |
+| `versao_do_codigo` | Commit do código que montou a tabela | texto |
+
 ## `sintegra_estadual`
 
 Cadastros estaduais de ICMS por estabelecimento. Só PR tem coleta operacional; leitores RS/MG somente offline até URL permitida conferida. Lista fechada sem nome ou endereço; CNPJ estrito com DV e recusa de CPF preenchido com zeros. Pode conter EI/MEI: tabela inteira restrita, sem view, API ou catálogo público. Categoria estadual só existe no RS; Simples/MEI da Receita é informação federal separada, não comprova regime ou sublimite estadual.

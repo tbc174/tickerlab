@@ -89,6 +89,7 @@ ORGAOS: tuple[tuple[str, str], ...] = (
     (r"Transações da Receita", "Receita Federal (transações)"),
     (r"Receita", "Receita Federal"),
     (r"da PGFN\b", "PGFN"),
+    (r"^Portal da Transparência da CGU", "CGU (Portal da Transparência)"),
     (r"da CGU\b", "CGU"),
     (r"do CNJ\b", "CNJ"),
     (r"Tesouro", "Tesouro Nacional"),
@@ -122,6 +123,7 @@ ORGAOS_QUE_NAO_SAO_PUBLICOS: frozenset[str] = frozenset(
 # o mesmo órgão com mais de um nome em `ORGAOS` (uma licença por conjunto de dados) conta uma vez só; a CMED
 # é uma câmara cuja secretaria é da Anvisa, e por isso conta com ela; o INMET é um instituto do MAPA
 MESMO_ORGAO: dict[str, str] = {
+    "CGU (Portal da Transparência)": "CGU",
     "Receita Federal (renúncias)": "Receita Federal",
     "Receita Federal (transações)": "Receita Federal",
     "CMED (Anvisa)": "Anvisa",
@@ -304,7 +306,8 @@ def fontes_do_catalogo(catalogo: dict) -> list[Fonte]:
                 modulos=tuple(sorted({t["modulo"] for t in tabelas})),
                 tabelas=len(tabelas),
                 historico_desde=min(
-                    t["historico_desde"] for t in tabelas if t["historico_desde"]
+                    (t["historico_desde"] for t in tabelas if t["historico_desde"]),
+                    default="",
                 ),
             )
         )
@@ -727,6 +730,7 @@ TEMAS_DO_CNPJ: tuple[TemaDoCnpj, ...] = (
             "mme_reidi",
             "aneel_cde",
             "pncp_contratos",
+            "cgu_compras_federais",
             "tce_pe_contratos",
             "tce_pe_aditivos",
             "tce_pe_licitacoes",

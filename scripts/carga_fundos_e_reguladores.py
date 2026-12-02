@@ -15,7 +15,8 @@ Lê os arquivos que o arquivista já guardou no acervo (não baixa nada) e grava
 (`base/cadastros_conferidos.py`) e, da conferência de 19/11, `comprasgov_sicaf` e `bps_compras`
 (`base/cadastros_conferidos_19_11.py`) e, da linha 1074, as seis `ibama_rapp_*` (`base/ibama_rapp.py`) e, da linha 1123,
 `anp_revendedores` e `anp_revendedores_produtos` (`base/anp_revendedores.py`). A linha 1 da fila do montador
-acrescenta `pncp_contratos` (`base/pncp.py`). Só CNPJ de dígito certo entra; contato,
+acrescenta `pncp_contratos` (`base/pncp.py`), e a linha 2, `cgu_compras_federais`
+(`base/cgu_compras.py`). Só CNPJ de dígito certo entra; contato,
 endereço e nome de pessoa não chegam ao Parquet, e `trata_como_pessoa` marca o MEI e o empresário
 individual (ADR 0075). Feita para o servidor de casa (ADR 0031), depois do arquivista; recusa rodar sem
 a versão do código (exigência 13 da ADR 0055). Saída 0 tudo certo; 1 nenhum arquivo guardado.
@@ -38,6 +39,7 @@ from base import (
     bcb_cadastros,
     cadastros_conferidos,
     cadastros_conferidos_19_11,
+    cgu_compras,
     cvm_fip_fii,
     ibama_rapp,
     pncp,
@@ -49,6 +51,7 @@ from src.versao_do_codigo import exigir_versao_do_codigo
 log = logging.getLogger("tickerlab.carga_fundos_e_reguladores")
 
 MODULOS = (
+    cgu_compras,
     cvm_fip_fii,
     aneel_indicadores,
     ans_idss,
