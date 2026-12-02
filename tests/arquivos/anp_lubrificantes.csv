@@ -1,0 +1,3 @@
+REG;SITUACAO;PROCESSO;ANO;MARCA_COMERCIAL;DETENTOR;CNPJ_DETENTOR;TIPO_EMPRESA;TIPO_PRODUTO;FINALIDADE;APLICACAO;PRODUTOR;ORIGEM;SAE;ISO;NLGI;ND;COMPOSICAO;ACONDICIONAMENTO;OBS.
+0007;Ativo;PROC-A;2024;Marca de teste;Detentor de teste;09.876.543/0001-41;Produtor;Óleo;Lubrificação;Industrial;Produtor de teste;Nacional;;68;;;Mineral;Tambor;"Campo livre; ignorado"
+0008;Cancelado;PROC-B;2025;;;09876543000141;Importador;Graxa;Lubrificação;Industrial;;Importado;;;2;;;Balde;
