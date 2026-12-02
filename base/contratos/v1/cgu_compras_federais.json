@@ -1,0 +1,106 @@
+{
+  "tabela": "cgu_compras_federais",
+  "modulo": "governo_e_sancoes",
+  "dono": "Dados",
+  "versao": "1.0.0",
+  "colunas": {
+    "papel": {
+      "descricao": "Contratado, participante do item ou vencedor do item",
+      "unidade": "texto"
+    },
+    "codigo_ug": {
+      "descricao": "Código da unidade gestora no SIASG",
+      "unidade": "texto"
+    },
+    "modalidade": {
+      "descricao": "Código da modalidade da licitação, vazio para contratos",
+      "unidade": "texto"
+    },
+    "numero": {
+      "descricao": "Número do contrato ou da licitação, conforme o papel",
+      "unidade": "texto"
+    },
+    "item": {
+      "descricao": "Código do item da licitação, vazio em contratos ou quando ausente",
+      "unidade": "texto"
+    },
+    "cnpj": {
+      "descricao": "CNPJ da empresa, com 14 dígitos e verificadores válidos",
+      "unidade": "texto"
+    },
+    "cnpj_basico": {
+      "descricao": "Raiz do CNPJ da empresa, com oito dígitos",
+      "unidade": "texto"
+    },
+    "aconteceu_em": {
+      "descricao": "Assinatura do contrato ou início da vigência. Para licitações, abertura ou resultado",
+      "unidade": "data (dia)"
+    },
+    "publicado_em": {
+      "descricao": "Publicação do contrato no DOU ou do resultado no cabeçalho da licitação",
+      "unidade": "data (dia)"
+    },
+    "valor": {
+      "descricao": "Valor inicial do contrato ou valor do item vencido, vazio para participantes",
+      "unidade": "reais (R$)"
+    },
+    "disponivel_em": {
+      "descricao": "Primeiro dia em que esta versão pode entrar na consulta histórica",
+      "unidade": "data (dia)"
+    },
+    "visto_em": {
+      "descricao": "Momento da coleta que observou esta versão",
+      "unidade": "data e hora (UTC)"
+    },
+    "trata_como_pessoa": {
+      "descricao": "A porta retira MEI, empresário individual e raízes desconhecidas ou de pessoa na Receita",
+      "unidade": "verdadeiro ou falso"
+    },
+    "origem_sha256": {
+      "descricao": "SHA-256 do arquivo original no acervo",
+      "unidade": "texto"
+    },
+    "origem_coletada_em": {
+      "descricao": "Quando o arquivista baixou esse original",
+      "unidade": "data e hora (UTC)"
+    },
+    "montado_em": {
+      "descricao": "Quando a tabela foi montada",
+      "unidade": "data e hora (UTC)"
+    },
+    "versao_do_codigo": {
+      "descricao": "Commit do código que montou a tabela",
+      "unidade": "texto"
+    }
+  },
+  "chaves": [
+    "papel",
+    "codigo_ug",
+    "modalidade",
+    "numero",
+    "item",
+    "cnpj",
+    "visto_em"
+  ],
+  "datas": {
+    "aconteceu_em": "aconteceu_em",
+    "publico_em": "disponivel_em",
+    "coletado_em": "origem_coletada_em"
+  },
+  "sinonimos_de_tempo": {
+    "aconteceu_em": "aconteceu_em",
+    "publicado_em": "aconteceu_em",
+    "disponivel_em": "publico_em",
+    "visto_em": "visto_em",
+    "origem_coletada_em": "coletado_em",
+    "montado_em": "coletado_em"
+  },
+  "historico_desde": "",
+  "granularidade_do_publico_em": "dia",
+  "licenca": "Portal da Transparência da CGU (Decreto 8.777/2016, CC BY; citar a CGU). Só CNPJ",
+  "revenda": "vendável com atribuição à fonte",
+  "pessoa": false,
+  "frequencia": "Mensal, conforme os arquivos disponíveis para cada coleta",
+  "atraso": "Publicação do contrato no DOU ou do resultado da licitação. Na ausência da data, vale a coleta. Alterações e inclusões em arquivo já observado valem a partir da coleta.",
+  "linhas_de_pessoa": "trata_como_pessoa"
+}

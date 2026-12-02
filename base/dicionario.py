@@ -6657,6 +6657,56 @@ def _tabela_do_pncp() -> dict[str, Tabela]:
 
 
 TABELAS: dict[str, Tabela] = {
+    "cgu_compras_federais": Tabela(
+        descricao=(
+            "Empresas contratadas pelo governo federal e empresas participantes ou vencedoras de itens "
+            "de licitação. Cada papel tem uma linha por registro e versão observada. O vencedor pode "
+            "também constar como participante. A ausência em outro arquivo não indica cancelamento."
+        ),
+        fonte="CGU, Portal da Transparência, arquivos de compras e licitações (`base/cgu_compras.py`)",
+        familia_da_fonte="transparencia",
+        frequencia="Mensal, conforme os arquivos disponíveis para cada coleta",
+        atraso="Publicação do contrato no DOU ou do resultado da licitação. Na ausência da data, vale a coleta. Alterações e inclusões em arquivo já observado valem a partir da coleta.",
+        onde="Parquet em `<acervo>/base/cgu_compras_federais/compras.parquet` (`scripts/carga_fundos_e_reguladores.py`)",
+        linhagem=LINHAGEM_DA_HISTORICA_SEM_ANO,
+        colunas={
+            "papel": ("Contratado, participante do item ou vencedor do item", TEXTO),
+            "codigo_ug": ("Código da unidade gestora no SIASG", TEXTO),
+            "modalidade": (
+                "Código da modalidade da licitação, vazio para contratos",
+                TEXTO,
+            ),
+            "numero": ("Número do contrato ou da licitação, conforme o papel", TEXTO),
+            "item": (
+                "Código do item da licitação, vazio em contratos ou quando ausente",
+                TEXTO,
+            ),
+            "cnpj": ("CNPJ da empresa, com 14 dígitos e verificadores válidos", TEXTO),
+            "cnpj_basico": ("Raiz do CNPJ da empresa, com oito dígitos", TEXTO),
+            "aconteceu_em": (
+                "Assinatura do contrato ou início da vigência. Para licitações, abertura ou resultado",
+                DATA,
+            ),
+            "publicado_em": (
+                "Publicação do contrato no DOU ou do resultado no cabeçalho da licitação",
+                DATA,
+            ),
+            "valor": (
+                "Valor inicial do contrato ou valor do item vencido, vazio para participantes",
+                REAIS_EXATOS,
+            ),
+            "disponivel_em": (
+                "Primeiro dia em que esta versão pode entrar na consulta histórica",
+                DATA,
+            ),
+            "visto_em": ("Momento da coleta que observou esta versão", MOMENTO),
+            "trata_como_pessoa": (
+                "A porta retira MEI, empresário individual e raízes desconhecidas ou de pessoa na Receita",
+                SIM_OU_NAO,
+            ),
+            **_ORIGEM_SEM_ANO,
+        },
+    ),
     "sintegra_estadual": Tabela(
         descricao="Cadastros estaduais de ICMS por estabelecimento. Só PR tem coleta operacional; leitores RS/MG somente offline até URL permitida conferida. Lista fechada sem nome ou endereço; CNPJ estrito com DV e recusa de CPF preenchido com zeros. Pode conter EI/MEI: tabela inteira restrita, sem view, API ou catálogo público. Categoria estadual só existe no RS; Simples/MEI da Receita é informação federal separada, não comprova regime ou sublimite estadual.",
         fonte="SEFA-PR, SEFAZ-RS e SEF-MG / Sintegra; cnpj_simples local da Receita Federal",
@@ -13086,6 +13136,12 @@ def _contrato(**campos: object) -> dict[str, object]:
 
 
 _CONTRATO = {
+    "cgu_compras_federais": _contrato(
+        modulo="governo_e_sancoes", linhas_de_pessoa="trata_como_pessoa",
+        chaves=("papel", "codigo_ug", "modalidade", "numero", "item", "cnpj", "visto_em"),
+        datas={"aconteceu_em": "aconteceu_em", "publico_em": "disponivel_em", "coletado_em": "origem_coletada_em"},
+        historico_desde="", granularidade_do_publico_em="dia",
+    ),
     "sintegra_estadual": _contrato(
         modulo="governo_e_sancoes", pessoa=True, chaves=("uf", "arquivo", "ie", "cnpj"),
         datas={"publico_em": "disponivel_em", "coletado_em": "origem_coletada_em"},
@@ -13513,6 +13569,7 @@ _CONFERENCIA: dict[str, dict[str, object]] = {
         "faixas": {c.lower(): _SEM_NEGATIVO for c in MATRICULAS_DO_CENSO},
     },
     "pncp_contratos": {"pasta": "pncp_contratos", "nao_nulas": ("numero_controle_pncp", "cnpj", "cnpj_basico", "disponivel_em", "visto_em", "trata_como_pessoa")},
+    "cgu_compras_federais": {"pasta": "cgu_compras_federais", "chaves_com_vazio": ("modalidade", "item"), "nao_nulas": ("cnpj", "cnpj_basico", "disponivel_em", "visto_em", "trata_como_pessoa")},
     # DFP/ITR "como eram" (API A3, 03/11/2026): um Parquet por ano; `inicio` é vazio no balanço
     "demonstracoes_como_era": {"pasta": "demonstracoes", "chaves_com_vazio": ("inicio",)},
     "dmpl_como_era": {"pasta": "dmpl", "chaves_com_vazio": ("inicio",)},

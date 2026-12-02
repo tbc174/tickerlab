@@ -167,6 +167,8 @@ FECHADAS_ATE_A_PRONTIDAO = frozenset({
     "ibama_rapp_residuos_destinados", "ibama_rapp_residuos_transportados", "ibama_rapp_residuos_armazenados",
     # fila do montador, linha 1 (PR 1341): contratos do PNCP, só fornecedor PJ; em casa até o pode do envio
     "pncp_contratos",
+    # Compras federais da CGU aguardam a conferência da primeira carga pela Diretoria.
+    "cgu_compras_federais",
 })  # fmt: skip
 
 

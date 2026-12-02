@@ -563,6 +563,8 @@ DESTINOS: dict[str, Destino] = {
         f.id: _planejada("dados-escondidos/brasil-camada-2", _LOTE_BRASIL2_SO_ARQUIVO)
         for f in lote_brasil2.fontes()
     },
+    "transparencia-compras": _tabela("cgu_compras_federais"),
+    "transparencia-licitacoes": _tabela("cgu_compras_federais"),
     # das operações do BNDES, o arquivo das não automáticas já vira tabela (linha 469)
     "bndes-operacoes": _tabela("financiamentos_bndes"),
     # lote cadastros globais (rodada 4, linha 287): guardado no acervo, tabelas ainda não escritas
